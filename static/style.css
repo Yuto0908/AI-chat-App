@@ -1,0 +1,299 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: white;
+    background-color: #202123;
+    margin: 0;
+}
+
+.app-container {
+    display: flex;
+    height: 100vh;
+}
+
+/* サイドバー */
+.sidebar {
+    width: 260px;
+    min-width: 260px;
+    background-color: #171717;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h2 {
+    color: #10a37f;
+    margin-top: 0;
+}
+
+.sidebar h3 {
+    font-size: 14px;
+    color: #aaa;
+    margin-top: 30px;
+}
+
+.new-chat-button {
+    width: 100%;
+    background-color: transparent;
+    border: 1px solid #555;
+    color: white;
+    text-align: left;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.conversation-list {
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.conversation-item {
+    background-color: transparent;
+    color: white;
+    border: none;
+    text-align: left;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.conversation-item:hover {
+    background-color: #343541;
+}
+
+/* チャット画面 */
+.chat-container {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.chat-header {
+    text-align: center;
+}
+
+.chat-header h1 {
+    color: #10a37f;
+}
+
+.chat-box {
+    flex: 1;
+    background-color: #343541;
+    padding: 20px;
+    border-radius: 10px;
+    overflow-y: auto;
+}
+
+.message {
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    max-width: 80%;
+    overflow-wrap: anywhere;
+}
+
+.ai-message {
+    background-color: #444654;
+    width: fit-content;
+    margin-right: auto;
+    text-align: left;
+}
+
+.user-message {
+    background-color: #10a37f;
+    width: fit-content;
+    margin-left: auto;
+}
+
+.input-area {
+    display: flex;
+    gap: 10px;
+    padding: 20px 0 0;
+}
+
+.input-area input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+}
+
+button {
+    background-color: #10a37f;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 600px) {
+    
+    /*アプリ全体を縦並びにする:*/
+    .app-container {
+        flex-direction: column;
+        height: 100dvh;
+    }
+    
+    /*サードバー*/
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        max-height: 180px;
+        padding: 10px 15px;
+        flex-shrink: 0;
+    }
+
+    .sidebar h2 {
+        font-size: 20px;
+        margin-bottom: 5px;
+    }
+
+    .sidebar h3{
+        font-size: 12px;
+        margin: 5px;
+    }
+
+    .new-chat-button{
+        padding: 8px;
+    }
+
+    /*会話一覧を横スクロールにする*/
+    .conversation-list{
+        flex-direction: row;
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+
+    .conversation-row{
+        flex: 0 0 150px;
+    }
+
+    /*チャット画面*/
+    .chat-container{
+        flex: 1;
+        min-height: 0;
+        padding: 10px;
+    }
+
+    .chat-header h1{
+        font-size: 24px;
+        margin: 5px 0 15px;
+    }
+
+    .chat-box{
+        min-height: 0;
+        padding: 12px;
+    }
+
+    .message{
+        max-width: 95%;
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    /*入力欄*/
+    .input-area{
+        padding-top: 10px;
+        gap: 6px;
+    }
+
+    .input-area input{
+        font-size: 16px;
+        padding: 10px
+    }
+
+    .input-area button{
+        padding: 10px 14px;
+    }
+}
+
+
+/*会話の一覧の各行*/
+.conversation-row{
+    display: flex;
+    align-items:cencter;
+    gap:5px;
+}
+
+/*会話を開くボタン*/
+.conversation-open-button{
+    flex: 1px;
+    min-width:0;
+    background-color:transparent;
+    color:white;
+    text-align:left;
+    padding:12px;
+    overflow:hidden;
+    white-space:nowrap;
+    text-overflow:ellipsis;
+}
+
+/*削除ボタン*/
+.delete-conversation-button{
+    background-color:transparent;
+    color:#aaa;
+    padding:8px 12px;
+}
+
+.delete-conversation-button:hover{
+    background-color:#8b3030;
+    color: white;
+}
+
+.input-area input:disabled{
+    background-color:#ccc;
+    cursor:not-allowed;
+}
+
+/* 会話を開くボタンのデザイン */
+.conversation-open-button {
+    background-color: transparent;
+    border: none;
+    color: white;
+    text-align: left;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 14px;
+}
+
+.conversation-open-button:hover {
+    background-color: #343541;
+}
+
+/* 会話一覧の幅を調整 */
+.conversation-row {
+    flex: 0 0 170px;
+    min-width: 0;
+}
+
+/* 削除ボタン */
+.delete-conversation-button {
+    flex-shrink: 0;
+    background-color: transparent;
+    color: #aaa;
+    padding: 8px;
+}
